@@ -31,9 +31,11 @@
 
         @guest
             <div class="flex flex-wrap items-center gap-2">
-                <a class="rounded-md px-3 py-2 text-sm font-medium text-gray-300 transition hover:bg-gray-800 hover:text-white"
+                <a class="rounded-md px-3 py-2 text-sm font-medium transition {{ request()->routeIs('register') ? 'bg-gray-800 text-white' : 'text-gray-300 hover:bg-gray-800 hover:text-white' }}"
+                    @if (request()->routeIs('register')) aria-current="page" @endif
                     href="{{ route('register') }}">Register</a>
-                <a class="rounded-md px-3 py-2 text-sm font-medium text-gray-300 transition hover:bg-gray-800 hover:text-white"
+                <a class="rounded-md px-3 py-2 text-sm font-medium transition {{ request()->routeIs('login') ? 'bg-gray-800 text-white' : 'text-gray-300 hover:bg-gray-800 hover:text-white' }}"
+                    @if (request()->routeIs('login')) aria-current="page" @endif
                     href="{{ route('login') }}">Login</a>
             </div>
         @endguest
