@@ -3,9 +3,11 @@
 @section('title', 'Add Student')
 
 @section('content')
-    <h1 class="h3 mb-3">Add Student</h1>
+    <section class="mx-auto max-w-3xl rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
+        <h1 class="mb-6 text-2xl font-semibold tracking-tight text-gray-900">Add Student</h1>
 
-    <form action="{{ route('students.store') }}" method="POST">
-        @include('students._form')
-    </form>
+        <form action="{{ route('students.store') }}" method="POST" class="space-y-5">
+            @include('students._form')
+        </form>
+    </section>
 @endsection
